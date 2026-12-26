@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xưởng Phim</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="11" width="26" height="17" rx="3" fill="currentColor"/><path d="M4 9.5 26.5 4l.9 3.6L5 13z" fill="currentColor" opacity=".75"/><path d="m9 8.3 3.2 3.9M15 6.8l3.2 3.9M21 5.4l3.2 3.9" stroke="#0e0f13" stroke-width="1.6"/><path d="m13.5 16 7 4-7 4z" fill="#0e0f13"/></svg>
+    <div><div class="brand-name">Xưởng Phim</div><small id="ver"></small></div>
+  </div>
+  <div class="nav-label">Sản xuất</div>
+  <nav>
+    <a data-view="projects" class="active"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Dự án</a>
+    <a data-view="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ý tưởng</a>
+    <a data-view="spy"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Spy video mẫu</a>
+    <a data-view="queue"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Hàng đợi <span id="qbadge" class="badge"></span></a>
+    <a data-view="library"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m14 14 7 3.5-7 3.5z"/></svg>Data</a>
+  </nav>
+  <div class="nav-label">Hệ thống</div>
+  <nav>
+    <a data-view="accounts"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tài khoản Muse</a>
+    <a data-view="proxies"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Proxy</a>
+    <a data-view="logs"><svg viewBox="0 0 24 24"><path d="m4 17 6-5-6-5M12 19h8"/></svg>Nhật ký</a>
+    <a data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</a>
+  </nav>
+  <div class="acc-card" id="accCard" onclick="go('accounts')"><span class="dot" id="accDot"></span><div><div class="acc-t">Muse</div><div class="acc-s" id="accState">Đang kiểm tra…</div></div></div>
+  <div class="runbox">
+    <div class="run-head"><span id="rundot" class="dot"></span><span id="runstate">Đang dừng</span></div>
+    <div class="runbar"><i id="runbar"></i></div>
+    <button id="btnStart" class="primary">Chạy hàng đợi</button>
+    <button id="btnStop" class="ghost">Dừng</button>
+  </div>
+</aside>
+<main id="main"></main>
+<footer class="contact-bar"><b>Hải Minh Studio</b><span class="sep"></span><span>Điện thoại: <b>0961833663</b></span><span class="sep"></span><span>Zalo: <a href="#" id="openZalo">0961833663</a></span></footer>
+<div id="toast"></div>
+<div id="modal" class="hidden"><div class="box"><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
